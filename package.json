@@ -55,7 +55,7 @@
     "@actions/core": "^3.0.0"
   },
   "devDependencies": {
-    "@commitlint/config-conventional": "^20.4.3",
+    "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
     "@vercel/ncc": "^0.38.4",
     "commitlint": "^20.4.3",
