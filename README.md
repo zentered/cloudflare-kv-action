@@ -17,6 +17,9 @@ Put, get and delete values in Cloudflare KV.
 
 ## Usage
 
+The examples pin a release tag. The newest one is on the
+[releases page](https://github.com/zentered/cloudflare-kv-action/releases).
+
 ### Bearer Token (recommended)
 
 Create an [API Token](https://dash.cloudflare.com/profile/api-tokens) with
@@ -24,7 +27,7 @@ Workers KV Storage permissions.
 
 ```yaml
 - name: cloudflare-kv-action
-  uses: zentered/cloudflare-kv-action@v2
+  uses: zentered/cloudflare-kv-action@v2.1.0
   id: cloudflare_kv
   env:
     CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -42,7 +45,7 @@ Workers KV Storage permissions.
 
 ```yaml
 - name: cloudflare-kv-action
-  uses: zentered/cloudflare-kv-action@v2
+  uses: zentered/cloudflare-kv-action@v2.1.0
   id: cloudflare_kv
   env:
     CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
