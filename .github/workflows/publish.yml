@@ -11,10 +11,11 @@ on:
     branches:
       - 'main'
 
-# Two runs at once could move the major tag back to the older release.
+# Two runs at once could move the major tag back to the older release. The queue
+# keeps every waiting run, so a rerun does not cancel a new release.
 concurrency:
   group: publish
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   test:
