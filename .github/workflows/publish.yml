@@ -11,6 +11,11 @@ on:
     branches:
       - 'main'
 
+# Two runs at once could move the major tag back to the older release.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
 jobs:
   test:
     env:
@@ -31,8 +36,11 @@ jobs:
       - run: npx semantic-release
       # Users pin the major tag (v2). Move it only when this run's commit is the
       # newest release of its major, so a rerun of an old run cannot move it back.
+      # semantic-release can fail after it published, so run this step anyway.
       - name: Move the major tag to the new release
+        if: ${{ !cancelled() }}
         run: |
+          git fetch --tags --force origin
           tag=$(git tag --points-at HEAD --list 'v*.*.*')
           if [ -z "$tag" ]; then
             echo "No release on this commit."
