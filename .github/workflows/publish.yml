@@ -11,6 +11,12 @@ on:
     branches:
       - 'main'
 
+# Two runs at once could move the major tag back to the older release. The queue
+# keeps every waiting run, so a rerun does not cancel a new release.
+concurrency:
+  group: publish
+  queue: max
+
 jobs:
   test:
     env:
@@ -29,3 +35,22 @@ jobs:
           CLOUDFLARE_NAMESPACE_IDENTIFIER:
             ${{ secrets.CLOUDFLARE_NAMESPACE_IDENTIFIER }}
       - run: npx semantic-release
+      # Users pin the major tag (v2). Move it only when this run's commit is the
+      # newest release of its major, so a rerun of an old run cannot move it back.
+      # semantic-release can fail after it published, so run this step anyway.
+      - name: Move the major tag to the new release
+        if: ${{ !cancelled() }}
+        run: |
+          git fetch --tags --force origin
+          tag=$(git tag --points-at HEAD --list 'v*.*.*')
+          if [ -z "$tag" ]; then
+            echo "No release on this commit."
+            exit 0
+          fi
+          major=${tag%%.*}
+          newest=$(git tag --list "$major.*.*" --sort=-v:refname | head -n 1)
+          if [ "$tag" != "$newest" ]; then
+            echo "$tag is not the newest $major release ($newest)."
+            exit 0
+          fi
+          git push --force origin "HEAD:refs/tags/$major"

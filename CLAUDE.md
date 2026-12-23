@@ -50,3 +50,6 @@ Enforced by pre-commit hooks (husky + lint-staged):
 
 Semantic-release runs on push to `main` — commit messages determine version
 bumps (`fix:` → patch, `feat:` → minor, `BREAKING CHANGE:` footer → major).
+
+After a release, `publish.yml` moves the major tag (for example `v2`) to the
+released commit.
