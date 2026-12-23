@@ -34,7 +34,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_NAMESPACE_IDENTIFIER:
             ${{ secrets.CLOUDFLARE_NAMESPACE_IDENTIFIER }}
-      - run: npx semantic-release
+      - run: npx semantic-release@25.0.9
       # Users pin the major tag (v2). Move it only when this run's commit is the
       # newest release of its major, so a rerun of an old run cannot move it back.
       # semantic-release can fail after it published, so run this step anyway.
