@@ -52,7 +52,7 @@
     ]
   },
   "dependencies": {
-    "@actions/core": "^3.0.0"
+    "@actions/core": "^3.0.1"
   },
   "devDependencies": {
     "@commitlint/config-conventional": "^21.3.0",
